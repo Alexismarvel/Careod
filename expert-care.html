@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Care & Mechanics - Careod</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .care-hero {
+            padding: 150px 0 60px;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('assets/Fast.jpg');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .care-section {
+            padding: 80px 0;
+        }
+
+        .care-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .care-card {
+            background: var(--surface-color);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #222;
+            transition: all 0.3s;
+        }
+
+        .care-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .care-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .care-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .care-card p {
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        .tech-focus {
+            background: #080808;
+            padding: 100px 0;
+            border-top: 1px solid #111;
+            border-bottom: 1px solid #111;
+        }
+
+        .tech-split {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .tech-content {
+            flex: 1;
+        }
+
+        .tech-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid var(--primary-color);
+        }
+
+        .tech-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .mechanic-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .mechanic-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mechanic-list li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: 900;
+        }
+
+        .car-specific-care {
+            padding: 100px 0;
+        }
+
+        .specific-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .specific-item {
+            padding: 20px;
+            border-left: 3px solid var(--primary-color);
+            background: #0a0a0a;
+        }
+
+        .specific-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .specific-item p {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Search Tool Styles */
+        .engine-search-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #000;
+            border-radius: 15px;
+            border: 1px solid #222;
+        }
+
+        .engine-search-box label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .search-result-area {
+            margin-top: 20px;
+            padding: 15px;
+            background: #111;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #ccc;
+            min-height: 80px;
+            border-left: 3px solid var(--primary-color);
+            text-align: left;
+        }
+
+        .btn-primary-small {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary-small:hover {
+            background: var(--accent-color);
+        }
+
+        .care-card#fluid-dynamics-main {
+            grid-column: span 2;
+        }
+
+        /* Fuel Guide Styles */
+        .fuel-guide {
+            margin-top: 30px;
+            background: #000;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #222;
+        }
+
+        .fuel-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 15px;
+            overflow-x: auto;
+        }
+
+        .fuel-tab {
+            padding: 10px 20px;
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #666;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .fuel-tab:hover {
+            color: var(--primary-color);
+        }
+
+        .fuel-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .fuel-display {
+            text-align: left;
+        }
+
+        .fuel-display h4 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .fuel-display p {
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .fuel-usage {
+            margin-top: 20px;
+            padding: 12px;
+            background: #0a0a0a;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        @media (max-width: 992px) {
+            .care-card#engine-precision-main,
+            .care-card#advanced-mechanics-main,
+            .care-card#fluid-dynamics-main {
+                grid-column: span 1;
+            }
+            .engine-explorer {
+                flex-direction: column;
+            }
+            .explorer-nav {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            .explorer-display {
+                border-left: none;
+                border-top: 2px solid #222;
+                padding-left: 0;
+                padding-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header" class="scrolled">
+        <nav class="container">
+            <a href="index.html" class="logo" style="text-decoration: none;">Careod</a>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="#login" class="btn-login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="care-hero">
+            <div class="container">
+                <h1 class="section-title">Expert Care & Mechanics</h1>
+                <p>Preserving the soul of high-performance engineering through precision maintenance.</p>
+            </div>
+        </section>
+
+        <section class="container care-section">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h2 class="section-title">The Careod Standard</h2>
+                <p>At Careod, we don't just sell cars; we ensure their mechanical integrity for a lifetime. Our facility is equipped with brand-specific diagnostics for the world's most elite marques.</p>
+            </div>
+
+            <div class="care-grid">
+                <div class="care-card" id="engine-precision-main">
+                    <span class="care-icon">⚙️</span>
+                    <h3>Engine Precision</h3>
+                    <p>Engine longevity is built on consistent maintenance. Fundamental care includes regular oil analysis, cooling system pressure tests, and intake cleaning to ensure peak volumetric efficiency. Whether it's a naturally aspirated V12 or a turbocharged I4, thermal management and lubrication are the keys to performance.</p>
+                    
+                    <div class="engine-search-box">
+                        <label for="car-search">Engine Care Finder</label>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <input type="text" id="car-search" class="form-control" placeholder="Search car type (e.g. SUV, Sports Car, Electric)..." style="margin-bottom: 0;">
+                            <button class="btn-primary-small" onclick="searchEngineCare()">Search</button>
+                        </div>
+                        <div id="search-result" class="search-result-area">
+                            Enter a car type above to see specialized maintenance steps.
+                        </div>
+                    </div>
+                </div>
+                <div class="care-card" id="advanced-mechanics-main">
+                    <span class="care-icon">🛠️</span>
+                    <h3>Advanced Mechanics: Engine Architectures</h3>
+                    <p>Understanding the heart of a machine is essential for every enthusiast. Different vehicles utilize specific engine layouts to achieve their performance goals. Explore the primary architectures below:</p>
+                    
+                    <div class="engine-explorer">
+                        <div class="explorer-nav">
+                            <button class="explorer-btn active" onclick="showEngine('v12')">V12</button>
+                            <button class="explorer-btn" onclick="showEngine('flat6')">Flat-6</button>
+                            <button class="explorer-btn" onclick="showEngine('v8hybrid')">V8 Hybrid</button>
+                            <button class="explorer-btn" onclick="showEngine('v10')">V10</button>
+                        </div>
+                        <div id="explorer-display" class="explorer-display">
+                            <h4 id="eng-type-title">V12: The Pinnacle of Balance</h4>
+                            <p id="eng-type-desc">The V12 engine consists of two banks of six cylinders. It is naturally balanced, eliminating the need for balance shafts. It provides immense power and smooth delivery, making it the choice for flagship supercars like the Lamborghini Aventador and ultra-luxury grand tourers from Aston Martin.</p>
+                            <div class="eng-best-for">
+                                <strong>Best For:</strong> <span id="eng-best-span">Ultimate Supercars & Luxury Flagships</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="engine-search-box" style="margin-top: 40px; background: #080808;">
+                        <label for="arch-search">Architecture Search</label>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <input type="text" id="arch-search" class="form-control" placeholder="Search other architectures (e.g. W16, Rotary, I6)..." style="margin-bottom: 0;">
+                            <button class="btn-primary-small" onclick="searchArchitecture()">Explore</button>
+                        </div>
+                        <div id="arch-search-result" class="search-result-area" style="background: #000;">
+                            Search for any engine architecture to learn its mechanical secrets.
+                        </div>
+                    </div>
+                </div>
+                <div class="care-card" id="fluid-dynamics-main">
+                    <span class="care-icon">🧪</span>
+                    <h3>Fluid Dynamics & Power Fuels</h3>
+                    <p>Performance isn't just about the machine; it's about what you feed it. Different fuels provide unique thermal and explosive properties to maximize engine output. Explore the fuels of performance below:</p>
+                    
+                    <div class="fuel-guide">
+                        <div class="fuel-tabs">
+                            <div class="fuel-tab active" onclick="showFuel('octane')">High-Octane</div>
+                            <div class="fuel-tab" onclick="showFuel('e85')">E85 Ethanol</div>
+                            <div class="fuel-tab" onclick="showFuel('nos')">NOS (Nitrous)</div>
+                            <div class="fuel-tab" onclick="showFuel('racing')">Racing Fuel</div>
+                        </div>
+                        <div id="fuel-display" class="fuel-display">
+                            <h4 id="fuel-title">High-Octane Gasoline (93/98+)</h4>
+                            <p id="fuel-desc">High-octane fuel is essential for high-compression and turbocharged engines. The "octane rating" measures the fuel's resistance to "knocking" or pre-ignition. Using premium high-octane fuel allows the engine's ECU to advance timing and increase boost safely, delivering the full rated power of the vehicle.</p>
+                            <div class="fuel-usage">
+                                <strong>Usage:</strong> <span id="fuel-usage-span">Standard for all high-performance street and track cars.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-focus">
+            <div class="container tech-split">
+                <div class="tech-content">
+                    <h2 class="section-title" style="text-align: left;">Mastering the Machine</h2>
+                    <p>Our mechanical philosophy is built on three pillars: Prevention, Precision, and Performance. Every vehicle in our selection undergoes a rigorous 150-point mechanical certification before it reaches our floor.</p>
+                    <ul class="mechanic-list">
+                        <li>Full drivetrain diagnostic and stress testing</li>
+                        <li>Suspension geometry and electronic damping calibration</li>
+                        <li>Transmission shift-point and clutch wear analysis</li>
+                        <li>Exhaust system backpressure and emissions optimization</li>
+                    </ul>
+                </div>
+                <div class="tech-image">
+                    <img src="assets/Fast.jpg" alt="Engine Care">
+                </div>
+            </div>
+        </section>
+
+        <section class="container car-specific-care">
+            <h2 class="section-title">Specialized Care Plans</h2>
+            <div class="specific-grid">
+                <div class="specific-item">
+                    <h4>Lamborghini V12</h4>
+                    <p>Bespoke valve timing adjustments and AWD system servicing for the Aventador platform.</p>
+                </div>
+                <div class="specific-item">
+                    <h4>Porsche GT-Series</h4>
+                    <p>Track-ready alignment setups and high-RPM engine health monitoring for the GT3 RS.</p>
+                </div>
+                <div class="specific-item">
+                    <h4>Ferrari SF90 Hybrid</h4>
+                    <p>Specialized diagnostic care for the triple-motor electric drivetrain and V12 integration.</p>
+                </div>
+                <div class="specific-item">
+                    <h4>McLaren 750S</h4>
+                    <p>Hydraulic Proactive Chassis Control maintenance and carbon fiber integrity checks.</p>
+                </div>
+                <div class="specific-item">
+                    <h4>Aston Martin V12</h4>
+                    <p>Fine-tuning the twin-turbo system for the perfect balance of luxury and raw power.</p>
+                </div>
+                <div class="specific-item">
+                    <h4>Audi R8 V10</h4>
+                    <p>Maintaining the legendary naturally aspirated V10 symphony through precise tuning.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Careod. All rights reserved.</p>
+            <p class="footer-disclaimer">DEMONSTRATION ONLY: This is a simulated environment for a portfolio project. No actual transactions or financial data are processed.</p>
+        </div>
+    </footer>
+
+    <script>
+        const engineCareData = {
+            'suv': 'SUVs require heavy-duty cooling system maintenance due to their weight and potential towing. Regularly check suspension bushings and ensure drivetrain fluids (differential/transfer case) are flushed every 30,000 miles.',
+            'sedan': 'Standard sedans thrive on regular oil changes and intake filter replacements. Focus on fuel system cleaning and spark plug health to maintain efficiency and smooth idling.',
+            'sports car': 'High-performance engines require high-grade synthetic oil and frequent cooling checks. Monitor brake fluid boiling points and ensure the high-RPM lubrication systems are always at peak pressure.',
+            'electric': 'While lacking a traditional internal combustion engine, EV care focuses on thermal management. Regularly check battery coolant levels, high-voltage cable insulation, and regenerative braking system efficiency.',
+            'v12': 'V12 engines are mechanical masterpieces that require precise valve adjustments and spark plug synchronization. Cooling is critical; ensure the radiators are clear and the water pump is always in top condition.',
+            'hybrid': 'Hybrids require specialized care for the transition between gas and electric. Maintain the Atkinson-cycle engine components while ensuring the high-voltage battery cooling fans are free of dust.',
+            'lamborghini': 'Extreme care for V12/V10 engines involves specialized oil pressure monitoring and electronic valve timing checks. Always use manufacturer-spec racing oils.',
+            'porsche': 'Porsche flat-engines require meticulous attention to the IMS bearing (on older models) and direct-injection carbon cleaning. GT models need track-ready alignment and oil cooling optimization.',
+            'ferrari': 'Ferrari powerplants are hand-built; they require frequent belt inspections (on older models) and high-load fluid analysis to ensure the high-revving internals remain protected.',
+            'mclaren': 'Focus on the Proactive Chassis Control hydraulics and the twin-turbo cooling architecture. Carbon fiber heat shields must be inspected for any signs of fatigue.',
+            'audi': 'The R8 V10 requires consistent lubrication checks and carbon cleaning of the intake valves due to its high-revving nature and direct injection system.',
+            'aston martin': 'V12 Bi-Turbo care focuses on heat management for the turbochargers and ensuring the ZF transmission is synced perfectly with the engine torque curve.'
+        };
+
+        function searchEngineCare() {
+            const query = document.getElementById('car-search').value.toLowerCase().trim();
+            const resultArea = document.getElementById('search-result');
+            
+            if (!query) {
+                resultArea.innerHTML = "Please enter a car type or brand to search.";
+                return;
+            }
+
+            let found = false;
+            for (const key in engineCareData) {
+                if (query.includes(key) || key.includes(query)) {
+                    resultArea.innerHTML = `<strong>Care for ${key.toUpperCase()}:</strong><br>${engineCareData[key]}`;
+                    found = true;
+                    break;
+                }
+            }
+            
+            if (!found) {
+                resultArea.innerHTML = "We couldn't find specific care steps for that search. Try searching for broad categories like 'SUV', 'Sports Car', 'Electric', or brands like 'Lamborghini'.";
+            }
+        }
+
+        // Allow 'Enter' key to trigger search
+        document.getElementById('car-search').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                searchEngineCare();
+            }
+        });
+
+        // Engine Explorer Logic
+        const engineTypeData = {
+            'v12': {
+                title: 'V12: The Pinnacle of Balance',
+                desc: 'The V12 engine consists of two banks of six cylinders. It is naturally balanced, eliminating the need for balance shafts. It provides immense power and smooth delivery, making it the choice for flagship supercars like the Lamborghini Aventador and ultra-luxury grand tourers from Aston Martin.',
+                best: 'Ultimate Supercars & Luxury Flagships'
+            },
+            'flat6': {
+                title: 'Flat-6: The Boxer Advantage',
+                desc: 'Commonly found in Porsche 911s, the horizontally opposed cylinders create a low center of gravity, significantly improving handling and stability. The unique "boxer" punch provides immediate throttle response and a distinct mechanical growl that defines the Porsche experience.',
+                best: 'Precision Sports Cars & Track Weapons'
+            },
+            'v8hybrid': {
+                title: 'V8 Hybrid: The Future of Power',
+                desc: 'Combining the raw emotional power of a twin-turbo V8 with the instantaneous torque of electric motors. This architecture allows for torque vectoring and extreme performance while maintaining efficiency. Found in cutting-edge machines like the Ferrari SF90 Stradale.',
+                best: 'Hypercars & High-Tech Performance Vehicles'
+            },
+            'v10': {
+                title: 'V10: Racing Heritage',
+                desc: 'Offering a unique firing order that produces a high-pitched, F1-inspired scream. The V10 provides more power than a V8 but is more compact than a V12. It is the soul of the Audi R8, providing a raw and mechanical connection that is unparalleled.',
+                best: 'Pure Performance Supercars'
+            }
+        };
+
+        function showEngine(type) {
+            const data = engineTypeData[type];
+            document.getElementById('eng-type-title').textContent = data.title;
+            document.getElementById('eng-type-desc').textContent = data.desc;
+            document.getElementById('eng-best-span').textContent = data.best;
+
+            // Update active button
+            const buttons = document.querySelectorAll('.explorer-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(type.replace('8', '').replace('6', '').replace('hybrid', ''))) {
+                   // Simple check for active class toggle
+                }
+            });
+            
+            // More robust button active toggle
+            event.currentTarget.classList.add('active');
+        }
+
+        const architectureData = {
+            'w16': {
+                title: 'W16: Engineering Overkill',
+                desc: 'Essentially two VR6 engines joined at the crank. This massive architecture is unique to Bugatti, utilizing four turbochargers to produce over 1,500 HP. It requires 10 radiators and a specialized cooling system to manage its extreme thermal output.',
+                best: 'Ultimate Hypercars (Bugatti Chiron/Veyron)'
+            },
+            'rotary': {
+                title: 'Rotary (Wankel): High-Revving Simplicity',
+                desc: 'Uses triangular rotors instead of pistons. It is incredibly compact and can reach very high RPMs easily. However, it requires frequent oil injections and apex seal maintenance. Famed for its use in the Mazda RX-7 and RX-8.',
+                best: 'Lightweight Sports Cars'
+            },
+            'i6': {
+                title: 'Inline-6: Smoothness & Reliability',
+                desc: 'Cylinders are arranged in a straight line. Like the V12, it is naturally balanced. Known for its "silky" power delivery and iconic sound. It is the heart of BMW performance and the legendary Toyota Supra (2JZ).',
+                best: 'Performance Sedans & Tuner Icons'
+            },
+            'v6': {
+                title: 'V6: Compact Versatility',
+                desc: 'The most common performance engine layout. It balances size and power perfectly, fitting into smaller engine bays than a V8 or I6. Modern twin-turbo V6s now power supercars like the Maserati MC20.',
+                best: 'Daily Drivers & Modern Supercars'
+            },
+            'i4': {
+                title: 'Inline-4: Efficiency & Boost',
+                desc: 'The workhorse of the automotive world. While traditionally for economy, when turbocharged, it powers some of the most agile sports cars like the Mercedes-AMG A45 and Honda Civic Type R.',
+                best: 'Hot Hatches & Lightweight Performance'
+            }
+        };
+
+        function searchArchitecture() {
+            const query = document.getElementById('arch-search').value.toLowerCase().trim();
+            const resultArea = document.getElementById('arch-search-result');
+            
+            if (!query) {
+                resultArea.innerHTML = "Enter an architecture (e.g. W16, Rotary, I6) to explore.";
+                return;
+            }
+
+            let found = false;
+            for (const key in architectureData) {
+                if (query.includes(key) || key.includes(query)) {
+                    const data = architectureData[key];
+                    resultArea.innerHTML = `<strong>${data.title}:</strong><br>${data.desc}<br><div class="eng-best-for" style="margin-top: 10px;"><strong>Best For:</strong> ${data.best}</div>`;
+                    found = true;
+                    break;
+                }
+            }
+            
+            if (!found) {
+                resultArea.innerHTML = "Architecture not found in our current database. Try searching for 'W16', 'Rotary', 'I6', or 'V6'.";
+            }
+        }
+
+        // Allow 'Enter' key to trigger architecture search
+        document.getElementById('arch-search').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                searchArchitecture();
+            }
+        });
+
+        // Fuel Navigator Logic
+        const fuelData = {
+            'octane': {
+                title: 'High-Octane Gasoline (93/98+)',
+                desc: 'High-octane fuel is essential for high-compression and turbocharged engines. The "octane rating" measures the fuel\'s resistance to "knocking" or pre-ignition. Using premium high-octane fuel allows the engine\'s ECU to advance timing and increase boost safely, delivering the full rated power of the vehicle.',
+                usage: 'Standard for all high-performance street and track cars.'
+            },
+            'e85': {
+                title: 'E85 Ethanol',
+                desc: 'A blend of 85% ethanol and 15% gasoline. It has a very high octane rating (~105) and superior cooling properties. When it evaporates in the intake, it significantly lowers the air charge temperature, allowing for much higher boost levels without detonation.',
+                usage: 'Used in heavily modified turbo engines. Requires compatible fuel systems (pumps, lines, injectors).'
+            },
+            'nos': {
+                title: 'NOS (Nitrous Oxide)',
+                desc: 'Often called "Power Fuel" in popular culture, Nitrous Oxide is actually an oxidizer. When injected into the engine, it breaks down into nitrogen and oxygen. The extra oxygen allows more fuel to be burned in a single cycle, creating a massive, instantaneous power surge.',
+                usage: 'Extreme performance runs & drag racing. Must be used with forged engine internals and precise fuel enrichment.'
+            },
+            'racing': {
+                title: 'Professional Racing Fuel (C16/VP)',
+                desc: 'Specialized, often leaded or highly oxygenated fuels designed for extreme mechanical stress. These fuels have incredible detonation resistance, allowing for maximum ignition advance and boost in high-thermal environments where pump gas would fail.',
+                usage: 'Competition use only. Not for street vehicles with catalytic converters or O2 sensors.'
+            }
+        };
+
+        function showFuel(type) {
+            const data = fuelData[type];
+            document.getElementById('fuel-title').textContent = data.title;
+            document.getElementById('fuel-desc').textContent = data.desc;
+            document.getElementById('fuel-usage-span').textContent = data.usage;
+
+            // Update active tab
+            const tabs = document.querySelectorAll('.fuel-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.toLowerCase().includes(type.replace('octane', 'high').replace('nos', 'nitrous'))) {
+                    // Simple highlight toggle
+                }
+            });
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - Careod</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .details-hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('assets/Fast.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .details-split {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+            margin-top: 40px;
+        }
+
+        .details-content {
+            flex: 1;
+        }
+
+        .details-image {
+            flex: 1.2;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        .details-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .car-title {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .car-tagline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .spec-item {
+            background: var(--surface-color);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .spec-label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .spec-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .car-description {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        .price-tag {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-back-inv {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .btn-back-inv:hover {
+            color: var(--primary-color);
+        }
+
+        #error-message {
+            display: none;
+            text-align: center;
+            padding: 100px 0;
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header" class="scrolled">
+        <nav class="container">
+            <a href="index.html" class="logo" style="text-decoration: none;">Careod</a>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="#login" class="btn-login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="details-view">
+        <section class="details-hero">
+            <div class="container">
+                <a href="premium-selection.html" class="btn-back-inv">← Back to Inventory</a>
+                
+                <div class="details-split">
+                    <div class="details-content">
+                        <h1 id="car-name" class="car-title">Loading...</h1>
+                        <p id="car-tagline" class="car-tagline">Please wait while we fetch the details.</p>
+                        
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <span class="spec-label">Engine</span>
+                                <span id="spec-engine" class="spec-value">-</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Horsepower</span>
+                                <span id="spec-hp" class="spec-value">-</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">0-60 MPH</span>
+                                <span id="spec-speed" class="spec-value">-</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Year</span>
+                                <span id="spec-year" class="spec-value">-</span>
+                            </div>
+                        </div>
+
+                        <p id="car-description" class="car-description"></p>
+                        
+                        <div id="car-price" class="price-tag"></div>
+                        
+                        <div class="actions">
+                            <a id="buy-now-link" href="#" class="btn-primary">Buy Now</a>
+                            <a href="#" class="btn-outline">Test Drive</a>
+                        </div>
+                    </div>
+                    
+                    <div class="details-image">
+                        <img id="car-image" src="" alt="Car Image">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="error-message" class="container">
+        <h1 class="section-title">Car Not Found</h1>
+        <p>Sorry, we couldn't find the vehicle you're looking for.</p>
+        <a href="premium-selection.html" class="btn-primary" style="display: inline-block; margin-top: 20px;">Return to Inventory</a>
+    </div>
+
+    <footer id="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Careod. All rights reserved.</p>
+            <p class="footer-disclaimer">DEMONSTRATION ONLY: This is a simulated environment for a portfolio project. No actual transactions or financial data are processed.</p>
+        </div>
+    </footer>
+
+    <script>
+        const carData = {
+            'lambo-svj': {
+                name: 'Lamborghini Aventador SVJ',
+                tagline: 'The pinnacle of V12 performance.',
+                engine: '6.5L V12',
+                hp: '770 HP',
+                speed: '2.8s',
+                year: '2024',
+                price: '$517,000',
+                image: 'assets/LamboSVJ.jpg',
+                description: 'The Aventador SVJ is the ultimate expression of Lamborghini\'s V12 heritage. Combining cutting-edge aerodynamics (ALA 2.0) with a raw, naturally aspirated engine, it holds records on the world\'s most challenging tracks. Every line is designed for performance, and every sound is a symphony of power.'
+            },
+            'porsche-911': {
+                name: 'Porsche 911 GT3 RS',
+                tagline: 'The ultimate track weapon for the road.',
+                engine: '4.0L Flat-6',
+                hp: '518 HP',
+                speed: '3.0s',
+                year: '2023',
+                price: '$223,800',
+                image: 'assets/Porsche 991.jpg',
+                description: 'The 911 GT3 RS is designed without compromise. Featuring extreme aerodynamics and a high-revving naturally aspirated engine, it delivers an unparalleled driving experience. From the massive rear wing to the carbon-fiber components, every detail is engineered for maximum downforce and precision.'
+            },
+            'ferrari-sf90': {
+                name: 'Ferrari SF90 Stradale',
+                tagline: 'Beyond imagination. Beyond performance.',
+                engine: '4.0L V8 Hybrid',
+                hp: '986 HP',
+                speed: '2.5s',
+                year: '2024',
+                price: '$524,000',
+                image: 'assets/Sf90.jpg',
+                description: 'The SF90 Stradale is Ferrari\'s first series-production PHEV. With its V8 turbo engine and three electric motors, it represents a new era of performance. This masterpiece of engineering combines extreme power with advanced technology to deliver a level of performance that was previously unthinkable.'
+            },
+            'mclaren-750s': {
+                name: 'McLaren 750S',
+                tagline: 'Lightweight. Powerful. Unrivaled.',
+                engine: '4.0L V8 Twin-Turbo',
+                hp: '740 HP',
+                speed: '2.7s',
+                year: '2024',
+                price: '$324,000',
+                image: 'assets/McLaren.jpg',
+                description: 'The McLaren 750S is the new benchmark in supercar performance. Lighter and more powerful than its predecessor, it offers a visceral connection between driver and road. With its carbon fiber monocage and active aerodynamics, it defines the future of high-performance driving.'
+            },
+            'aston-martin-dbs': {
+                name: 'Aston Martin DBS',
+                tagline: 'A brute in a suit.',
+                engine: '5.2L V12 Bi-Turbo',
+                hp: '715 HP',
+                speed: '3.4s',
+                year: '2023',
+                price: '$330,000',
+                image: 'assets/AMDBS.jpg',
+                description: 'The DBS is the ultimate production Aston Martin. A magnificent grand tourer with the heart of a supercar, it combines elegant design with a thunderous V12 engine. It is a car that demands attention through its presence and commands the road through its immense power.'
+            },
+            'audi-r8': {
+                name: 'Audi R8 V10 Performance',
+                tagline: 'Born on the track. Built for the road.',
+                engine: '5.2L V10',
+                hp: '602 HP',
+                speed: '3.1s',
+                year: '2023',
+                price: '$209,000',
+                image: 'assets/Audir8.jpg',
+                description: 'The Audi R8 is a true icon of automotive engineering. Sharing 50% of its parts with the R8 LMS GT3 race car, it offers a direct connection to Audi\'s racing pedigree. The naturally aspirated V10 engine provides a high-revving soundtrack that is increasingly rare in the modern era.'
+            }
+        };
+
+        function loadCarDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const carId = urlParams.get('car');
+            const data = carData[carId];
+
+            if (data) {
+                document.getElementById('car-name').textContent = data.name;
+                document.getElementById('car-tagline').textContent = data.tagline;
+                document.getElementById('spec-engine').textContent = data.engine;
+                document.getElementById('spec-hp').textContent = data.hp;
+                document.getElementById('spec-speed').textContent = data.speed;
+                document.getElementById('spec-year').textContent = data.year;
+                document.getElementById('car-description').textContent = data.description;
+                document.getElementById('car-price').textContent = data.price;
+                document.getElementById('car-image').src = data.image;
+                document.getElementById('car-image').alt = data.name;
+                document.title = `${data.name} - Careod`;
+            } else {
+                document.getElementById('details-view').style.display = 'none';
+                document.getElementById('error-message').style.display = 'block';
+            }
+        }
+
+        window.onload = loadCarDetails;
+    </script>
+</body>
+</html>

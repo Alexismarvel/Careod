@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout - Careod</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-container {
+            padding: 150px 0 100px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .checkout-card {
+            background: var(--surface-color);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid #222;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .checkout-header i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #000;
+            border: 1px solid #333;
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .summary-box {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px dashed #333;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            border-top: 1px solid #333;
+            margin-top: 10px;
+            padding-top: 10px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        /* Slide to Transfer Bar */
+        .transfer-container {
+            position: relative;
+            background: #000;
+            height: 60px;
+            border-radius: 50px;
+            border: 1px solid #333;
+            overflow: hidden;
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .transfer-text {
+            color: #555;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .transfer-slider {
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            bottom: 5px;
+            width: 50px;
+            background: var(--primary-color);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            transition: box-shadow 0.3s;
+        }
+
+        .transfer-slider::after {
+            content: '→';
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .transfer-progress {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: rgba(255, 140, 0, 0.2);
+            z-index: 0;
+        }
+
+        /* Processing Simulation */
+        .processing-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 5px solid #111;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .disclaimer {
+            font-size: 0.7rem;
+            color: #555;
+            text-align: center;
+            margin-top: 30px;
+            line-height: 1.4;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: #28a745;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header" class="scrolled">
+        <nav class="container">
+            <a href="index.html" class="logo" style="text-decoration: none;">Careod</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="checkout-container">
+            <div class="checkout-card">
+                <div class="checkout-header">
+                    <h1 class="section-title" style="font-size: 2rem; margin-bottom: 10px;">Secure Transfer</h1>
+                    <p>Complete your purchase for <span id="checkout-car-name" style="color: var(--primary-color);">...</span></p>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Vehicle Price</span>
+                        <span id="checkout-price">...</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery & Setup</span>
+                        <span>$2,500</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total Due</span>
+                        <span id="checkout-total">...</span>
+                    </div>
+                </div>
+
+                <form id="transfer-form">
+                    <div class="form-group">
+                        <label>Account Name</label>
+                        <input type="text" class="form-control" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Account Number</label>
+                        <input type="text" class="form-control" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+                    </div>
+
+                    <label style="display: block; text-align: center; margin-bottom: 10px; font-size: 0.8rem; color: #888;">Slide to Authorize Transfer</label>
+                    <div class="transfer-container" id="transfer-track">
+                        <div class="transfer-progress" id="transfer-progress"></div>
+                        <div class="transfer-text">Transfer Money</div>
+                        <div class="transfer-slider" id="transfer-handle"></div>
+                    </div>
+                </form>
+
+                <div class="disclaimer">
+                    DEMONSTRATION ONLY: This is a simulated environment for a portfolio project. <br>
+                    No actual money will be transferred. Do not enter real sensitive financial information.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Processing Overlay -->
+    <div class="processing-overlay" id="processing-overlay">
+        <div class="loader" id="main-loader"></div>
+        <div class="success-icon" id="success-icon">✓</div>
+        <h2 id="processing-status" style="color: white; margin-bottom: 10px;">Verifying Account...</h2>
+        <p id="processing-subtext" style="color: #888;">Encrypting transaction data</p>
+        <button id="btn-close" class="btn-primary" style="margin-top: 30px; display: none;" onclick="window.location.href='index.html'">Return to Home</button>
+    </div>
+
+    <footer id="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Careod. All rights reserved.</p>
+            <p class="footer-disclaimer">DEMONSTRATION ONLY: This is a simulated environment for a portfolio project. No actual transactions or financial data are processed.</p>
+        </div>
+    </footer>
+
+    <script>
+        const carData = {
+            'lambo-svj': { name: 'Lamborghini Aventador SVJ', price: 517000 },
+            'porsche-911': { name: 'Porsche 911 GT3 RS', price: 223800 },
+            'ferrari-sf90': { name: 'Ferrari SF90 Stradale', price: 524000 },
+            'mclaren-750s': { name: 'McLaren 750S', price: 324000 },
+            'aston-martin-dbs': { name: 'Aston Martin DBS', price: 330000 },
+            'audi-r8': { name: 'Audi R8 V10 Performance', price: 209000 }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const carId = urlParams.get('car');
+        const data = carData[carId];
+
+        if (data) {
+            document.getElementById('checkout-car-name').textContent = data.name;
+            document.getElementById('checkout-price').textContent = '$' + data.price.toLocaleString();
+            document.getElementById('checkout-total').textContent = '$' + (data.price + 2500).toLocaleString();
+        } else {
+            window.location.href = 'premium-selection.html';
+        }
+
+        // Slide to Transfer Logic
+        const handle = document.getElementById('transfer-handle');
+        const track = document.getElementById('transfer-track');
+        const progress = document.getElementById('transfer-progress');
+        const overlay = document.getElementById('processing-overlay');
+        
+        let isDragging = false;
+        let startX = 0;
+        const maxScroll = track.offsetWidth - handle.offsetWidth - 10;
+
+        handle.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            handle.style.transition = 'none';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            
+            let moveX = e.clientX - startX;
+            if (moveX < 0) moveX = 0;
+            if (moveX > maxScroll) moveX = maxScroll;
+            
+            handle.style.left = (moveX + 5) + 'px';
+            progress.style.width = (moveX + 25) + 'px';
+
+            if (moveX === maxScroll) {
+                isDragging = false;
+                startTransfer();
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            handle.style.transition = 'left 0.3s';
+            progress.style.transition = 'width 0.3s';
+            handle.style.left = '5px';
+            progress.style.width = '0px';
+        });
+
+        // Touch support
+        handle.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].clientX;
+            handle.style.transition = 'none';
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            let moveX = e.touches[0].clientX - startX;
+            if (moveX < 0) moveX = 0;
+            if (moveX > maxScroll) moveX = maxScroll;
+            handle.style.left = (moveX + 5) + 'px';
+            progress.style.width = (moveX + 25) + 'px';
+            if (moveX === maxScroll) {
+                isDragging = false;
+                startTransfer();
+            }
+        });
+
+        function startTransfer() {
+            overlay.style.display = 'flex';
+            
+            setTimeout(() => {
+                document.getElementById('processing-status').textContent = 'Processing Transfer...';
+                document.getElementById('processing-subtext').textContent = 'Coordinating with international bank nodes';
+            }, 1500);
+
+            setTimeout(() => {
+                document.getElementById('processing-status').textContent = 'Finalizing Transaction...';
+                document.getElementById('processing-subtext').textContent = 'Securing ownership documents';
+            }, 3000);
+
+            setTimeout(() => {
+                document.getElementById('main-loader').style.display = 'none';
+                document.getElementById('success-icon').style.display = 'block';
+                document.getElementById('processing-status').textContent = 'Transfer Complete';
+                document.getElementById('processing-subtext').textContent = 'Congratulations! Your ' + data.name + ' is being prepared for delivery.';
+                document.getElementById('btn-close').style.display = 'inline-block';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

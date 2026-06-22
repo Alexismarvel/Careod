@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Selection - Careod</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .inventory-hero {
+            padding: 150px 0 60px;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('assets/Fast.jpg');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+
+        .car-card {
+            background: var(--surface-color);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .car-img-placeholder, .car-img-container {
+            width: 100%;
+            height: 250px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #444;
+            border-bottom: 1px solid #222;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .inventory-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .car-img-placeholder::after {
+            content: 'CAR IMAGE';
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .car-details {
+            padding: 25px;
+        }
+
+        .car-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .car-specs {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .car-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .back-nav {
+            padding: 20px 0;
+            margin-top: 20px;
+        }
+
+        .btn-back {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            text-decoration: underline;
+        }
+
+        .car-card-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .btn-primary-small, .btn-outline-small {
+            flex: 1;
+            text-decoration: none;
+            padding: 12px 5px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-align: center;
+            transition: all var(--transition-speed);
+        }
+
+        .btn-primary-small {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 140, 0, 0.2);
+        }
+
+        .btn-primary-small:hover {
+            background: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-small {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline-small:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header" class="scrolled">
+        <nav class="container">
+            <a href="index.html" class="logo" style="text-decoration: none;">Careod</a>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="#login" class="btn-login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="inventory-hero">
+            <div class="container">
+                <h1 class="section-title">Premium Selection</h1>
+                <p>Discover our curated collection of world-class luxury and performance vehicles.</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="back-nav">
+                <a href="index.html#services" class="btn-back">← Back to Services</a>
+            </div>
+
+            <div class="car-grid">
+                <!-- Car 1 -->
+                <div class="car-card">
+                    <div class="car-img-container">
+                        <img src="assets/LamboSVJ.jpg" alt="Lamborghini Aventador SVJ" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <h3 class="car-name">Lamborghini Aventador SVJ</h3>
+                        <div class="car-specs">
+                            <span>2024</span>
+                            <span>|</span>
+                            <span>V12 Engine</span>
+                            <span>|</span>
+                            <span>770 HP</span>
+                        </div>
+                        <div class="car-price">$517,000</div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=lambo-svj" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=lambo-svj" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 2 -->
+                <div class="car-card">
+                    <div class="car-img-container">
+                        <img src="assets/Porsche 991.jpg" alt="Porsche 911 GT3 RS" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <h3 class="car-name">Porsche 911 GT3 RS</h3>
+                        <div class="car-specs">
+                            <span>2023</span>
+                            <span>|</span>
+                            <span>Flat-6</span>
+                            <span>|</span>
+                            <span>518 HP</span>
+                        </div>
+                        <div class="car-price">$223,800</div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=porsche-911" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=porsche-911" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 3 -->
+                <div class="car-card">
+                    <div class="car-img-container">
+                        <img src="assets/Sf90.jpg" alt="Ferrari SF90 Stradale" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <h3 class="car-name">Ferrari SF90 Stradale</h3>
+                        <div class="car-specs">
+                            <span>2024</span>
+                            <span>|</span>
+                            <span>Hybrid V8</span>
+                            <span>|</span>
+                            <span>986 HP</span>
+                        </div>
+                        <div class="car-price">$524,000</div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=ferrari-sf90" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=ferrari-sf90" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 4 -->
+                <div class="car-card">
+                    <div class="car-img-container">
+                        <img src="assets/McLaren.jpg" alt="McLaren 750S" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <h3 class="car-name">McLaren 750S</h3>
+                        <div class="car-specs">
+                            <span>2024</span>
+                            <span>|</span>
+                            <span>V8 Turbo</span>
+                            <span>|</span>
+                            <span>740 HP</span>
+                        </div>
+                        <div class="car-price">$324,000</div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=mclaren-750s" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=mclaren-750s" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 5 -->
+                <div class="car-card">
+                    <div class="car-img-container">
+                        <img src="assets/AMDBS.jpg" alt="Aston Martin DBS" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <h3 class="car-name">Aston Martin DBS</h3>
+                        <div class="car-specs">
+                            <span>2023</span>
+                            <span>|</span>
+                            <span>V12 Bi-Turbo</span>
+                            <span>|</span>
+                            <span>715 HP</span>
+                        </div>
+                        <div class="car-price">$330,000</div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=aston-martin-dbs" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=aston-martin-dbs" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 6 -->
+                <div class="car-card">
+                    <div class="car-img-container">
+                        <img src="assets/Audir8.jpg" alt="Audi R8 V10 Performance" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <h3 class="car-name">Audi R8 V10 Performance</h3>
+                        <div class="car-specs">
+                            <span>2023</span>
+                            <span>|</span>
+                            <span>V10 Engine</span>
+                            <span>|</span>
+                            <span>602 HP</span>
+                        </div>
+                        <div class="car-price">$209,000</div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=audi-r8" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=audi-r8" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Careod. All rights reserved.</p>
+            <p class="footer-disclaimer">DEMONSTRATION ONLY: This is a simulated environment for a portfolio project. No actual transactions or financial data are processed.</p>
+        </div>
+    </footer>
+</body>
+</html>
