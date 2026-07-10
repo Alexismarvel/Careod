@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" fill="none">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb347"/>
+      <stop offset="30%" stop-color="#ff8c00"/>
+      <stop offset="100%" stop-color="#cc7000"/>
+    </linearGradient>
+    <linearGradient id="bodyHighlight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffcc80" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ff8c00" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="windowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5ba0e8"/>
+      <stop offset="100%" stop-color="#1a3a5c"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff6b00"/>
+      <stop offset="100%" stop-color="#cc4400"/>
+    </linearGradient>
+    <radialGradient id="wheelGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#333"/>
+      <stop offset="70%" stop-color="#1a1a1a"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </radialGradient>
+    <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#aaa"/>
+      <stop offset="50%" stop-color="#ddd"/>
+      <stop offset="100%" stop-color="#777"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="100" cy="104" rx="85" ry="5" fill="#000" opacity="0.25"/>
+
+  <!-- ===== AGGRESSIVE FRONT BUMPER ===== -->
+  <path d="M3 68 C0 66 -1 60 2 56 L5 50 C6 45 8 42 12 40 L20 32 C24 28 28 25 33 24 L38 22 C41 21 43 20 46 20 L72 20 C75 20 77 21 80 22 L86 24 C92 25 97 28 102 32 L110 42 C114 46 118 52 117 58 L115 68 C114 74 108 80 98 80 L20 80 C10 80 4 74 3 68Z" fill="url(#bodyGrad)" stroke="#b86200" stroke-width="0.5"/>
+
+  <!-- Body highlight -->
+  <path d="M33 24 L38 22 C41 21 43 20 46 20 L72 20 C75 20 77 21 80 22 L86 24 L82 26 C78 23 73 22 68 22 L48 22 C43 22 38 23 35 26 L33 24Z" fill="url(#bodyHighlight)"/>
+
+  <!-- Aggressive front splitter / lip -->
+  <path d="M2 68 L2 65 C0 63 0 60 2 58 L3 68Z" fill="url(#accentGrad)"/>
+  <path d="M3 68 C10 72 25 77 40 77 L18 77 C8 77 4 73 3 68Z" fill="#333"/>
+
+  <!-- ===== ANGLED WINDSHIELD (sleeker) ===== -->
+  <path d="M48 22 C50 30 52 40 54 45 L74 45 C76 40 78 30 80 22 L48 22Z" fill="url(#windowGrad)" opacity="0.9"/>
+  <path d="M50 24 C52 30 53 38 55 43 L72 43 C74 38 76 30 77 24 L50 24Z" fill="#fff" opacity="0.1"/>
+
+  <!-- ===== SIDE WINDOW ===== -->
+  <path d="M82 23 L80 45 L96 45 L100 40 C102 36 102 30 100 26 L96 23 L82 23Z" fill="url(#windowGrad)" opacity="0.85"/>
+  <path d="M84 25 L82 43 L94 43 L97 38 C98 35 98 30 96 27 L94 25 L84 25Z" fill="#fff" opacity="0.08"/>
+
+  <!-- A-pillar -->
+  <path d="M48 22 L47 20 L54 20 L54 22 L48 22Z" fill="#1a1a1a"/>
+
+  <!-- B-pillar -->
+  <path d="M78 23 L78 45 L81 45 L81 23 L78 23Z" fill="#1a1a1a"/>
+
+  <!-- ===== ANGLED DOOR LINE ===== -->
+  <path d="M79 45 L80 80" stroke="#b86200" stroke-width="0.8" opacity="0.4"/>
+
+  <!-- ===== SIDE SKIRT ===== -->
+  <path d="M20 80 L98 80 C102 84 98 88 94 88 L22 88 C16 88 14 84 20 80Z" fill="url(#accentGrad)"/>
+  <path d="M24 80 L94 80 L92 84 L26 84 L24 80Z" fill="#e67e00" opacity="0.3"/>
+
+  <!-- Rear diffuser -->
+  <path d="M94 88 L98 88 L100 84 L96 84 L94 88Z" fill="#222"/>
+  <path d="M96 84 L100 84 L102 82 L98 82 L96 84Z" fill="#111"/>
+
+  <!-- ===== FRONT GRILLE ===== -->
+  <path d="M3 52 C2 48 2 44 4 42 L8 44 C6 46 5 48 6 52 L3 52Z" fill="#222"/>
+  <rect x="3" y="54" width="4" height="8" rx="1" fill="#1a1a1a"/>
+  <line x1="4" y1="55" x2="6" y2="55" stroke="#444" stroke-width="0.4"/>
+  <line x1="4" y1="56.5" x2="6" y2="56.5" stroke="#444" stroke-width="0.4"/>
+  <line x1="4" y1="58" x2="6" y2="58" stroke="#444" stroke-width="0.4"/>
+  <line x1="4" y1="59.5" x2="6" y2="59.5" stroke="#444" stroke-width="0.4"/>
+  <line x1="4" y1="61" x2="6" y2="61" stroke="#444" stroke-width="0.4"/>
+
+  <!-- ===== ANGLED HEADLIGHT (aggressive) ===== -->
+  <path d="M2 46 L7 42 L10 44 L5 48 Z" fill="#fff8e0" opacity="0.95"/>
+  <path d="M3 46 L7 43 L9 44 L5 47 Z" fill="#fff"/>
+  <!-- LED strip -->
+  <line x1="8" y1="42.5" x2="5" y2="47" stroke="#ffdd44" stroke-width="0.6" opacity="0.7"/>
+
+  <!-- ===== TAIL LIGHT ===== -->
+  <path d="M115 46 L118 48 L117 52 L114 50 Z" fill="#ff2222" opacity="0.9"/>
+  <path d="M116 47 L117 48 L116.5 51 L115.5 50 Z" fill="#ff5555" opacity="0.5"/>
+
+  <!-- ===== FRONT WHEEL WELL ===== -->
+  <path d="M22 88 C22 80 32 76 38 76 C44 76 50 80 50 88 L22 88Z" fill="#0d0d0d"/>
+
+  <!-- ===== REAR WHEEL WELL ===== -->
+  <path d="M72 88 C72 80 82 76 88 76 C94 76 100 80 100 88 L72 88Z" fill="#0d0d0d"/>
+
+  <!-- ===== FRONT WHEEL ===== -->
+  <circle cx="38" cy="86" r="17" fill="url(#wheelGrad)" stroke="#111" stroke-width="1.5"/>
+  <circle cx="38" cy="86" r="13" fill="#111" stroke="#222" stroke-width="0.5"/>
+  <circle cx="38" cy="86" r="10" fill="url(#rimGrad)"/>
+  <circle cx="38" cy="86" r="8" fill="#aaa" opacity="0.2"/>
+  <!-- Sporty 5-spoke design -->
+  <path d="M38 77 L38 82" stroke="#666" stroke-width="2"/>
+  <path d="M38 90 L38 95" stroke="#666" stroke-width="2"/>
+  <path d="M29 86 L34 86" stroke="#666" stroke-width="2"/>
+  <path d="M42 86 L47 86" stroke="#666" stroke-width="2"/>
+  <path d="M32 80 L35 83" stroke="#666" stroke-width="1.8"/>
+  <path d="M41 89 L44 92" stroke="#666" stroke-width="1.8"/>
+  <path d="M44 80 L41 83" stroke="#666" stroke-width="1.8"/>
+  <path d="M35 89 L32 92" stroke="#666" stroke-width="1.8"/>
+  <circle cx="38" cy="86" r="3.5" fill="#444"/>
+
+  <!-- ===== REAR WHEEL ===== -->
+  <circle cx="88" cy="86" r="17" fill="url(#wheelGrad)" stroke="#111" stroke-width="1.5"/>
+  <circle cx="88" cy="86" r="13" fill="#111" stroke="#222" stroke-width="0.5"/>
+  <circle cx="88" cy="86" r="10" fill="url(#rimGrad)"/>
+  <circle cx="88" cy="86" r="8" fill="#aaa" opacity="0.2"/>
+  <path d="M88 77 L88 82" stroke="#666" stroke-width="2"/>
+  <path d="M88 90 L88 95" stroke="#666" stroke-width="2"/>
+  <path d="M79 86 L84 86" stroke="#666" stroke-width="2"/>
+  <path d="M92 86 L97 86" stroke="#666" stroke-width="2"/>
+  <path d="M82 80 L85 83" stroke="#666" stroke-width="1.8"/>
+  <path d="M91 89 L94 92" stroke="#666" stroke-width="1.8"/>
+  <path d="M94 80 L91 83" stroke="#666" stroke-width="1.8"/>
+  <path d="M85 89 L82 92" stroke="#666" stroke-width="1.8"/>
+  <circle cx="88" cy="86" r="3.5" fill="#444"/>
+
+  <!-- ===== SIDE MIRROR (sleek aero) ===== -->
+  <path d="M56 20 L54 25 L58 25 L60 20 Z" fill="#222"/>
+  <path d="M55 21 L55 24 L57 24 L58 21 Z" fill="#444"/>
+
+  <!-- ===== AIR INTAKES (side vents) ===== -->
+  <path d="M14 74 L22 74 L20 77 L15 77 Z" fill="#222" opacity="0.5"/>
+  <path d="M96 74 L104 74 L102 77 L98 77 Z" fill="#222" opacity="0.5"/>
+
+  <!-- ===== SPEED LINES (for "cool awesome look") ===== -->
+  <line x1="110" y1="38" x2="130" y2="38" stroke="#ff8c00" stroke-width="1" opacity="0.4"/>
+  <line x1="112" y1="42" x2="135" y2="42" stroke="#ff8c00" stroke-width="0.8" opacity="0.25"/>
+  <line x1="108" y1="34" x2="125" y2="34" stroke="#ff8c00" stroke-width="0.8" opacity="0.2"/>
+
+  <!-- ===== EXHAUST PIPES ===== -->
+  <rect x="105" y="76" width="6" height="3" rx="1" fill="#333"/>
+  <rect x="106" y="77" width="4" height="1.5" rx="0.5" fill="#555"/>
+  <rect x="108" y="78" width="8" height="2" rx="1" fill="#333"/>
+  <rect x="109" y="78.5" width="6" height="1" rx="0.5" fill="#555"/>
+
+  <!-- ===== ROOF SPOILER ===== -->
+  <path d="M82 20 L86 17 L92 17 L94 20 L82 20Z" fill="#222"/>
+  <path d="M84 19 L86 18 L92 18 L93 19 L84 19Z" fill="#444"/>
+</svg>
