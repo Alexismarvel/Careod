@@ -3,8 +3,271 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Careod - Innovative Solutions</title>
+    <title>Careod - Premium Automotive Experience</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .stats-section {
+            padding: 80px 0;
+            background: var(--surface-color);
+            border-bottom: 1px solid #222;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        .stat-item p {
+            color: #888;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .featured-section {
+            padding: 100px 0;
+            border-bottom: 1px solid #222;
+        }
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .featured-card {
+            background: var(--surface-color);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: transform 0.4s, border-color 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+        .featured-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(255, 140, 0, 0.1);
+        }
+        .featured-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+        .featured-card:hover .featured-img {
+            transform: scale(1.05);
+        }
+        .featured-img-wrap {
+            overflow: hidden;
+            position: relative;
+        }
+        .featured-info {
+            padding: 22px;
+        }
+        .featured-cat {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .featured-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .featured-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        .featured-hp {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 5px;
+        }
+        .section-subtitle {
+            color: #888;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+        .featured-section .section-title {
+            margin-bottom: 10px;
+        }
+
+        .testimonials-section {
+            padding: 100px 0;
+            background: var(--surface-color);
+            border-bottom: 1px solid #222;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .testimonial-card {
+            background: #1a1a1a;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid #222;
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '\201C';
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            line-height: 1;
+        }
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+            padding-top: 10px;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        .testimonial-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .testimonial-role {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .testimonial-stars {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('assets/Fast.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .cta-section p {
+            font-size: 1.15rem;
+            color: #ccc;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .brands-section {
+            padding: 60px 0;
+            border-bottom: 1px solid #222;
+        }
+        .brands-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            opacity: 0.5;
+        }
+        .brand-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: color 0.3s;
+        }
+        .brand-name:hover {
+            color: var(--primary-color);
+            opacity: 1;
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .why-card {
+            background: var(--surface-color);
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px solid #222;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .why-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+        .why-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .why-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        .why-card p {
+            color: #888;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 992px) {
+            .stats-grid, .featured-grid, .testimonials-grid, .why-us-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .stats-grid, .featured-grid, .testimonials-grid, .why-us-grid {
+                grid-template-columns: 1fr;
+            }
+            .stat-item h3 {
+                font-size: 2.2rem;
+            }
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
 <body>
     <header id="main-header">
@@ -12,8 +275,10 @@
             <a href="index.html" class="logo"><img src="assets/logo.svg" alt="Careod">Careod</a>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
+                <li><a href="#featured">Featured</a></li>
                 <li><a href="#services">Services</a></li>
-                <li><a href="#about">About</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="#login" class="btn-login">Login</a></li>
             </ul>
@@ -21,28 +286,105 @@
     </header>
 
     <main>
+        <!-- Hero -->
         <section id="home" class="hero section-scroll">
             <div class="content-overlay container">
                 <div class="hero-text">
                     <h1>Experience Your Next <span class="highlight">Great Drive</span></h1>
-                    <p>Welcome to Careod, where purchasing your dream car is seamless, transparent, and exciting. Explore our curated selection of premium vehicles today.</p>
+                    <p>Explore 16+ handpicked premium vehicles from the world's most iconic brands. Transparent pricing, expert guidance, and a buying experience as thrilling as the cars themselves.</p>
                     <div class="hero-btns">
-                        <a href="#inventory" class="btn-primary">Browse Inventory</a>
-                        <a href="#about" class="btn-outline">Learn More</a>
+                        <a href="premium-selection.html" class="btn-primary">Browse Inventory</a>
+                        <a href="#featured" class="btn-outline">Featured Cars</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Placeholder sections for Scroll Spy -->
+        <!-- Stats -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="16">0</h3>
+                        <p>Cars In Stock</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="8">0</h3>
+                        <p>Premium Brands</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="98">0</h3>
+                        <p>% Client Satisfaction</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="counter" data-target="500">0</h3>
+                        <p>Cars Delivered</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Cars -->
+        <section id="featured" class="featured-section section-scroll">
+            <div class="container">
+                <h2 class="section-title" style="text-align: left;">Featured This Week</h2>
+                <p class="section-subtitle" style="text-align: left;">Our top picks hand-selected by our team of automotive experts.</p>
+                <div class="featured-grid">
+                    <a href="car-details.html?car=bugatti-chiron" class="featured-card">
+                        <div class="featured-img-wrap">
+                            <img src="assets/Fast.jpg" alt="Bugatti Chiron Sport" class="featured-img">
+                        </div>
+                        <div class="featured-info">
+                            <div class="featured-cat">Supercar</div>
+                            <h3 class="featured-name">Bugatti Chiron Sport</h3>
+                            <div class="featured-price">$3,500,000</div>
+                            <div class="featured-hp">1,500 HP &bull; W16 Quad-Turbo</div>
+                        </div>
+                    </a>
+                    <a href="car-details.html?car=ferrari-sf90" class="featured-card">
+                        <div class="featured-img-wrap">
+                            <img src="assets/Sf90.jpg" alt="Ferrari SF90 Stradale" class="featured-img">
+                        </div>
+                        <div class="featured-info">
+                            <div class="featured-cat">Supercar</div>
+                            <h3 class="featured-name">Ferrari SF90 Stradale</h3>
+                            <div class="featured-price">$524,000</div>
+                            <div class="featured-hp">986 HP &bull; Hybrid V8</div>
+                        </div>
+                    </a>
+                    <a href="car-details.html?car=corvette-z06" class="featured-card">
+                        <div class="featured-img-wrap">
+                            <img src="assets/Sf90.jpg" alt="Chevrolet Corvette Z06" class="featured-img">
+                        </div>
+                        <div class="featured-info">
+                            <div class="featured-cat">Sports Car</div>
+                            <h3 class="featured-name">Chevrolet Corvette Z06</h3>
+                            <div class="featured-price">$115,000</div>
+                            <div class="featured-hp">670 HP &bull; Flat-Plane V8</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
         <section id="services" class="section-scroll container">
             <div class="services-split">
                 <div class="services-info">
                     <h2 class="section-title" style="text-align: left;">Our Services</h2>
                     <div class="placeholder-grid">
-                        <a href="premium-selection.html" class="card">Premium Selection</a>
-                        <a href="fast-financing.html" class="card">Fast Financing</a>
-                        <a href="expert-care.html" class="card">Expert Care</a>
+                        <a href="premium-selection.html" class="card">
+                            <strong>Premium Selection</strong><br>
+                            <span style="color:#888;font-size:0.9rem">16+ handpicked vehicles from top brands</span>
+                        </a>
+                        <a href="premium-selection.html" class="card">
+                            <strong>Fast Financing</strong><br>
+                            <span style="color:#888;font-size:0.9rem">Get pre-approved in under 24 hours</span>
+                        </a>
+                        <a href="expert-care.html" class="card">
+                            <strong>Expert Care</strong><br>
+                            <span style="color:#888;font-size:0.9rem">Certified technicians &amp; concierge service</span>
+                        </a>
                     </div>
                 </div>
                 <div class="services-image-container">
@@ -51,15 +393,96 @@
             </div>
         </section>
 
-        <section id="about" class="section-scroll container">
-            <h2 class="section-title">About Careod</h2>
-            <p>We are dedicated to revolutionizing the car buying experience with transparency and excellence.</p>
+        <!-- Why Choose Us -->
+        <section id="why-us" class="section-scroll container">
+            <h2 class="section-title">Why Choose Careod</h2>
+            <p class="section-subtitle" style="margin: -30px auto 0; text-align: center;">What sets us apart from traditional dealerships.</p>
+            <div class="why-us-grid">
+                <div class="why-card">
+                    <div class="why-icon">&#128736;</div>
+                    <h3>Expert Inspected</h3>
+                    <p>Every car undergoes a rigorous 200-point inspection before listing. We guarantee quality and reliability.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#128176;</div>
+                    <h3>Transparent Pricing</h3>
+                    <p>No hidden fees, no haggling. The price you see is the price you pay, with full market value analysis.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#128666;</div>
+                    <h3>Doorstep Delivery</h3>
+                    <p>We deliver your dream car to your doorstep with white-glove service, anywhere in the country.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#128272;</div>
+                    <h3>Secure Transactions</h3>
+                    <p>Bank-level encryption and verified payment systems. Your financial data is always protected.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#11088;</div>
+                    <h3>VIP Concierge</h3>
+                    <p>Dedicated automotive advisor assigned to every client. Available 7 days a week for personalized support.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">&#128260;</div>
+                    <h3>Trade-In Program</h3>
+                    <p>Get instant, fair market value for your current vehicle and apply it directly toward your new purchase.</p>
+                </div>
+            </div>
         </section>
 
-        <section id="contact" class="section-scroll container">
-            <h2 class="section-title">Contact Us</h2>
-            <p>Ready to start your journey? Get in touch with our team of automotive experts.</p>
-            <a href="mailto:hello@careod.com" class="btn-primary">Send an Email</a>
+        <!-- Testimonials -->
+        <section id="testimonials" class="testimonials-section section-scroll">
+            <div class="container">
+                <h2 class="section-title">What Our Clients Say</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="testimonial-text">"Bought a McLaren 750S through Careod and the entire experience was flawless. The car arrived in immaculate condition and their team handled every detail professionally."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">JR</div>
+                            <div>
+                                <div class="testimonial-name">James Richardson</div>
+                                <div class="testimonial-role">Software Executive</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="testimonial-text">"Transparent pricing and no-pressure sales. Found my Porsche 911 GT3 RS at the best price I've seen anywhere. The 200-point inspection report gave me complete peace of mind."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">SA</div>
+                            <div>
+                                <div class="testimonial-name">Sarah Anderson</div>
+                                <div class="testimonial-role">Investment Banker</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="testimonial-text">"Third car I've purchased through Careod. The VIP concierge program makes everything effortless. They sourced a rare Bugatti Chiron Sport within two weeks. Simply world-class."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">MK</div>
+                            <div>
+                                <div class="testimonial-name">Michael Kowalski</div>
+                                <div class="testimonial-role">Tech Entrepreneur</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section id="contact" class="cta-section section-scroll">
+            <div class="container">
+                <h2>Ready to Find Your Dream Car?</h2>
+                <p>Browse our collection of 16+ premium vehicles or let our experts find the perfect match for you.</p>
+                <div class="hero-btns">
+                    <a href="premium-selection.html" class="btn-primary">Browse Inventory</a>
+                    <a href="mailto:hello@careod.com" class="btn-outline">Contact Us</a>
+                </div>
+            </div>
         </section>
     </main>
 

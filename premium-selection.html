@@ -7,18 +7,102 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .inventory-hero {
-            padding: 150px 0 60px;
+            padding: 150px 0 80px;
             background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('assets/Fast.jpg');
             background-size: cover;
             background-position: center;
             text-align: center;
         }
+        .inventory-hero h1 {
+            font-size: 3rem;
+        }
+        .inventory-hero p {
+            font-size: 1.15rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .inventory-controls {
+            padding: 40px 0 10px;
+        }
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: 1px solid #333;
+            background: var(--surface-color);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .search-input:focus {
+            border-color: var(--primary-color);
+        }
+        .search-input::placeholder {
+            color: #666;
+        }
+        .sort-select {
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: 1px solid #333;
+            background: var(--surface-color);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+            min-width: 180px;
+        }
+        .sort-select option {
+            background: #1a1a1a;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .filter-btn {
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 1px solid #333;
+            background: transparent;
+            color: #aaa;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .results-count {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
 
         .car-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 30px;
-            padding: 60px 0;
+            padding: 20px 0 60px;
         }
 
         .car-card {
@@ -26,71 +110,190 @@
             border-radius: 20px;
             overflow: hidden;
             border: 1px solid #222;
-            transition: transform 0.3s, border-color 0.3s;
+            transition: transform 0.4s, border-color 0.3s, box-shadow 0.3s;
+            position: relative;
         }
-
         .car-card:hover {
             transform: translateY(-10px);
             border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(255, 140, 0, 0.1);
         }
 
-        .car-img-placeholder, .car-img-container {
+        .car-img-container {
             width: 100%;
-            height: 250px;
+            height: 220px;
             background: #1a1a1a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            color: #444;
-            border-bottom: 1px solid #222;
             position: relative;
             overflow: hidden;
         }
-
         .inventory-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.4s;
+        }
+        .car-card:hover .inventory-img {
+            transform: scale(1.05);
         }
 
-        .car-img-placeholder::after {
-            content: 'CAR IMAGE';
-            font-weight: 800;
-            letter-spacing: 2px;
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+        .badge-sale {
+            background: #e63946;
+            color: white;
+        }
+        .badge-new {
+            background: #2ec4b6;
+            color: white;
+        }
+        .badge-hot {
+            background: var(--primary-color);
+            color: white;
+        }
+        .badge-limited {
+            background: #8338ec;
+            color: white;
+        }
+        .badge-sold-out {
+            background: #555;
+            color: #ccc;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.6);
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+        .favorite-btn:hover, .favorite-btn.liked {
+            background: #e63946;
+            transform: scale(1.1);
         }
 
         .car-details {
-            padding: 25px;
+            padding: 22px;
         }
-
+        .car-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
         .car-name {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             font-weight: 700;
             margin-bottom: 10px;
-            color: var(--primary-color);
+            color: white;
         }
-
         .car-specs {
             display: flex;
-            gap: 15px;
-            font-size: 0.85rem;
-            color: #aaa;
-            margin-bottom: 20px;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: #888;
+            margin-bottom: 15px;
+        }
+        .car-specs span.sep {
+            color: #444;
+        }
+        .car-pricing {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .car-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        .car-price-original {
+            font-size: 0.95rem;
+            color: #666;
+            text-decoration: line-through;
+        }
+        .car-discount {
+            font-size: 0.8rem;
+            background: rgba(230, 57, 70, 0.2);
+            color: #e63946;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-weight: 600;
         }
 
-        .car-price {
+        .car-card-actions {
+            display: flex;
+            gap: 12px;
+        }
+        .btn-primary-small, .btn-outline-small {
+            flex: 1;
+            text-decoration: none;
+            padding: 11px 5px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-align: center;
+            transition: all var(--transition-speed);
+        }
+        .btn-primary-small {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 140, 0, 0.2);
+        }
+        .btn-primary-small:hover {
+            background: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        .btn-outline-small {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+        }
+        .btn-outline-small:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 80px 0;
+            color: #666;
+            display: none;
+        }
+        .no-results h3 {
             font-size: 1.5rem;
-            font-weight: 800;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
+            color: #888;
         }
 
         .back-nav {
-            padding: 20px 0;
-            margin-top: 20px;
+            padding: 10px 0 0;
         }
-
         .btn-back {
             color: var(--primary-color);
             text-decoration: none;
@@ -99,48 +302,78 @@
             align-items: center;
             gap: 8px;
         }
-
         .btn-back:hover {
             text-decoration: underline;
         }
 
-        .car-card-actions {
+        .compare-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            border-top: 2px solid var(--primary-color);
+            z-index: 100;
+            display: none;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .compare-bar.visible {
+            display: block;
+            transform: translateY(0);
+        }
+        .compare-bar .container {
             display: flex;
-            gap: 12px;
-            margin-top: 15px;
+            align-items: center;
+            justify-content: space-between;
         }
-
-        .btn-primary-small, .btn-outline-small {
-            flex: 1;
-            text-decoration: none;
-            padding: 12px 5px;
-            border-radius: 50px;
-            font-weight: 700;
+        .compare-items {
+            display: flex;
+            gap: 15px;
+        }
+        .compare-chip {
+            background: var(--surface-color);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-size: 0.85rem;
-            text-align: center;
-            transition: all var(--transition-speed);
         }
-
-        .btn-primary-small {
+        .compare-chip .remove {
+            cursor: pointer;
+            color: #666;
+            transition: color 0.2s;
+        }
+        .compare-chip .remove:hover {
+            color: #e63946;
+        }
+        .btn-compare-go {
+            padding: 12px 30px;
+            border-radius: 50px;
             background: var(--primary-color);
             color: white;
-            box-shadow: 0 4px 10px rgba(255, 140, 0, 0.2);
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.3s;
         }
-
-        .btn-primary-small:hover {
+        .btn-compare-go:hover {
             background: var(--accent-color);
-            transform: translateY(-2px);
         }
 
-        .btn-outline-small {
-            border: 2px solid var(--primary-color);
-            color: var(--primary-color);
-        }
-
-        .btn-outline-small:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: translateY(-2px);
+        @media (max-width: 768px) {
+            .car-grid {
+                grid-template-columns: 1fr;
+            }
+            .inventory-hero h1 {
+                font-size: 2rem;
+            }
+            .compare-items {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -162,31 +395,59 @@
         <section class="inventory-hero">
             <div class="container">
                 <h1 class="section-title">Premium Selection</h1>
-                <p>Discover our curated collection of world-class luxury and performance vehicles.</p>
+                <p>Discover our curated collection of world-class luxury and performance vehicles. 16 handpicked automobiles waiting for their next owner.</p>
             </div>
         </section>
 
         <section class="container">
             <div class="back-nav">
-                <a href="index.html#services" class="btn-back">← Back to Services</a>
+                <a href="index.html#services" class="btn-back">&larr; Back to Services</a>
             </div>
 
-            <div class="car-grid">
-                <!-- Car 1 -->
-                <div class="car-card">
+            <div class="inventory-controls">
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search by name, brand, or engine...">
+                    <select class="sort-select" id="sortSelect">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="hp-high">Horsepower: High to Low</option>
+                        <option value="year-new">Year: Newest First</option>
+                        <option value="name-az">Name: A to Z</option>
+                    </select>
+                </div>
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-category="all">All Cars</button>
+                    <button class="filter-btn" data-category="supercar">Supercars</button>
+                    <button class="filter-btn" data-category="gt">Grand Tourers</button>
+                    <button class="filter-btn" data-category="sports">Sports Cars</button>
+                    <button class="filter-btn" data-category="electric">Electric / Hybrid</button>
+                    <button class="filter-btn" data-category="classic">Modern Classics</button>
+                </div>
+                <div class="results-count" id="resultsCount">Showing 16 vehicles</div>
+            </div>
+
+            <div class="car-grid" id="carGrid">
+
+                <!-- Car 1: Lamborghini Aventador SVJ -->
+                <div class="car-card" data-category="supercar" data-price="517000" data-hp="770" data-year="2024" data-name="Lamborghini Aventador SVJ">
                     <div class="car-img-container">
+                        <span class="badge badge-hot">Hot Deal</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
                         <img src="assets/LamboSVJ.jpg" alt="Lamborghini Aventador SVJ" class="inventory-img">
                     </div>
                     <div class="car-details">
+                        <div class="car-category">Supercar</div>
                         <h3 class="car-name">Lamborghini Aventador SVJ</h3>
                         <div class="car-specs">
-                            <span>2024</span>
-                            <span>|</span>
-                            <span>V12 Engine</span>
-                            <span>|</span>
-                            <span>770 HP</span>
+                            <span>2024</span><span class="sep">|</span>
+                            <span>V12 Engine</span><span class="sep">|</span>
+                            <span>770 HP</span><span class="sep">|</span>
+                            <span>2.8s 0-60</span>
                         </div>
-                        <div class="car-price">$517,000</div>
+                        <div class="car-pricing">
+                            <div class="car-price">$517,000</div>
+                        </div>
                         <div class="car-card-actions">
                             <a href="car-details.html?car=lambo-svj" class="btn-outline-small">View Details</a>
                             <a href="checkout.html?car=lambo-svj" class="btn-primary-small">Buy Now</a>
@@ -194,21 +455,25 @@
                     </div>
                 </div>
 
-                <!-- Car 2 -->
-                <div class="car-card">
+                <!-- Car 2: Porsche 911 GT3 RS -->
+                <div class="car-card" data-category="sports" data-price="223800" data-hp="518" data-year="2023" data-name="Porsche 911 GT3 RS">
                     <div class="car-img-container">
+                        <span class="badge badge-new">New Arrival</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
                         <img src="assets/Porsche 991.jpg" alt="Porsche 911 GT3 RS" class="inventory-img">
                     </div>
                     <div class="car-details">
+                        <div class="car-category">Sports Car</div>
                         <h3 class="car-name">Porsche 911 GT3 RS</h3>
                         <div class="car-specs">
-                            <span>2023</span>
-                            <span>|</span>
-                            <span>Flat-6</span>
-                            <span>|</span>
-                            <span>518 HP</span>
+                            <span>2023</span><span class="sep">|</span>
+                            <span>Flat-6</span><span class="sep">|</span>
+                            <span>518 HP</span><span class="sep">|</span>
+                            <span>3.0s 0-60</span>
                         </div>
-                        <div class="car-price">$223,800</div>
+                        <div class="car-pricing">
+                            <div class="car-price">$223,800</div>
+                        </div>
                         <div class="car-card-actions">
                             <a href="car-details.html?car=porsche-911" class="btn-outline-small">View Details</a>
                             <a href="checkout.html?car=porsche-911" class="btn-primary-small">Buy Now</a>
@@ -216,21 +481,25 @@
                     </div>
                 </div>
 
-                <!-- Car 3 -->
-                <div class="car-card">
+                <!-- Car 3: Ferrari SF90 Stradale -->
+                <div class="car-card" data-category="supercar" data-price="524000" data-hp="986" data-year="2024" data-name="Ferrari SF90 Stradale">
                     <div class="car-img-container">
+                        <span class="badge badge-limited">Limited</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
                         <img src="assets/Sf90.jpg" alt="Ferrari SF90 Stradale" class="inventory-img">
                     </div>
                     <div class="car-details">
+                        <div class="car-category">Supercar</div>
                         <h3 class="car-name">Ferrari SF90 Stradale</h3>
                         <div class="car-specs">
-                            <span>2024</span>
-                            <span>|</span>
-                            <span>Hybrid V8</span>
-                            <span>|</span>
-                            <span>986 HP</span>
+                            <span>2024</span><span class="sep">|</span>
+                            <span>Hybrid V8</span><span class="sep">|</span>
+                            <span>986 HP</span><span class="sep">|</span>
+                            <span>2.5s 0-60</span>
                         </div>
-                        <div class="car-price">$524,000</div>
+                        <div class="car-pricing">
+                            <div class="car-price">$524,000</div>
+                        </div>
                         <div class="car-card-actions">
                             <a href="car-details.html?car=ferrari-sf90" class="btn-outline-small">View Details</a>
                             <a href="checkout.html?car=ferrari-sf90" class="btn-primary-small">Buy Now</a>
@@ -238,21 +507,24 @@
                     </div>
                 </div>
 
-                <!-- Car 4 -->
-                <div class="car-card">
+                <!-- Car 4: McLaren 750S -->
+                <div class="car-card" data-category="supercar" data-price="324000" data-hp="740" data-year="2024" data-name="McLaren 750S">
                     <div class="car-img-container">
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
                         <img src="assets/McLaren.jpg" alt="McLaren 750S" class="inventory-img">
                     </div>
                     <div class="car-details">
+                        <div class="car-category">Supercar</div>
                         <h3 class="car-name">McLaren 750S</h3>
                         <div class="car-specs">
-                            <span>2024</span>
-                            <span>|</span>
-                            <span>V8 Turbo</span>
-                            <span>|</span>
-                            <span>740 HP</span>
+                            <span>2024</span><span class="sep">|</span>
+                            <span>V8 Twin-Turbo</span><span class="sep">|</span>
+                            <span>740 HP</span><span class="sep">|</span>
+                            <span>2.7s 0-60</span>
                         </div>
-                        <div class="car-price">$324,000</div>
+                        <div class="car-pricing">
+                            <div class="car-price">$324,000</div>
+                        </div>
                         <div class="car-card-actions">
                             <a href="car-details.html?car=mclaren-750s" class="btn-outline-small">View Details</a>
                             <a href="checkout.html?car=mclaren-750s" class="btn-primary-small">Buy Now</a>
@@ -260,21 +532,24 @@
                     </div>
                 </div>
 
-                <!-- Car 5 -->
-                <div class="car-card">
+                <!-- Car 5: Aston Martin DBS -->
+                <div class="car-card" data-category="gt" data-price="330000" data-hp="715" data-year="2023" data-name="Aston Martin DBS Superleggera">
                     <div class="car-img-container">
-                        <img src="assets/AMDBS.jpg" alt="Aston Martin DBS" class="inventory-img">
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
+                        <img src="assets/AMDBS.jpg" alt="Aston Martin DBS Superleggera" class="inventory-img">
                     </div>
                     <div class="car-details">
-                        <h3 class="car-name">Aston Martin DBS</h3>
+                        <div class="car-category">Grand Tourer</div>
+                        <h3 class="car-name">Aston Martin DBS Superleggera</h3>
                         <div class="car-specs">
-                            <span>2023</span>
-                            <span>|</span>
-                            <span>V12 Bi-Turbo</span>
-                            <span>|</span>
-                            <span>715 HP</span>
+                            <span>2023</span><span class="sep">|</span>
+                            <span>V12 Bi-Turbo</span><span class="sep">|</span>
+                            <span>715 HP</span><span class="sep">|</span>
+                            <span>3.4s 0-60</span>
                         </div>
-                        <div class="car-price">$330,000</div>
+                        <div class="car-pricing">
+                            <div class="car-price">$330,000</div>
+                        </div>
                         <div class="car-card-actions">
                             <a href="car-details.html?car=aston-martin-dbs" class="btn-outline-small">View Details</a>
                             <a href="checkout.html?car=aston-martin-dbs" class="btn-primary-small">Buy Now</a>
@@ -282,30 +557,313 @@
                     </div>
                 </div>
 
-                <!-- Car 6 -->
-                <div class="car-card">
+                <!-- Car 6: Audi R8 V10 Performance -->
+                <div class="car-card" data-category="sports" data-price="209000" data-hp="602" data-year="2023" data-name="Audi R8 V10 Performance">
                     <div class="car-img-container">
+                        <span class="badge badge-sale">Sale</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
                         <img src="assets/Audir8.jpg" alt="Audi R8 V10 Performance" class="inventory-img">
                     </div>
                     <div class="car-details">
+                        <div class="car-category">Sports Car</div>
                         <h3 class="car-name">Audi R8 V10 Performance</h3>
                         <div class="car-specs">
-                            <span>2023</span>
-                            <span>|</span>
-                            <span>V10 Engine</span>
-                            <span>|</span>
-                            <span>602 HP</span>
+                            <span>2023</span><span class="sep">|</span>
+                            <span>V10 Engine</span><span class="sep">|</span>
+                            <span>602 HP</span><span class="sep">|</span>
+                            <span>3.1s 0-60</span>
                         </div>
-                        <div class="car-price">$209,000</div>
+                        <div class="car-pricing">
+                            <div class="car-price">$189,000</div>
+                            <div class="car-price-original">$209,000</div>
+                            <div class="car-discount">-10%</div>
+                        </div>
                         <div class="car-card-actions">
                             <a href="car-details.html?car=audi-r8" class="btn-outline-small">View Details</a>
                             <a href="checkout.html?car=audi-r8" class="btn-primary-small">Buy Now</a>
                         </div>
                     </div>
                 </div>
+
+                <!-- Car 7: Bugatti Chiron Sport -->
+                <div class="car-card" data-category="supercar" data-price="3500000" data-hp="1500" data-year="2024" data-name="Bugatti Chiron Sport">
+                    <div class="car-img-container">
+                        <span class="badge badge-limited">Ultra-Rare</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
+                        <img src="assets/Fast.jpg" alt="Bugatti Chiron Sport" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-category">Supercar</div>
+                        <h3 class="car-name">Bugatti Chiron Sport</h3>
+                        <div class="car-specs">
+                            <span>2024</span><span class="sep">|</span>
+                            <span>W16 Quad-Turbo</span><span class="sep">|</span>
+                            <span>1,500 HP</span><span class="sep">|</span>
+                            <span>2.3s 0-60</span>
+                        </div>
+                        <div class="car-pricing">
+                            <div class="car-price">$3,500,000</div>
+                        </div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=bugatti-chiron" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=bugatti-chiron" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 8: Mercedes-AMG GT Black Series -->
+                <div class="car-card" data-category="supercar" data-price="370000" data-hp="720" data-year="2024" data-name="Mercedes-AMG GT Black Series">
+                    <div class="car-img-container">
+                        <span class="badge badge-hot">Hot Deal</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
+                        <img src="assets/Lamboghini.jpg" alt="Mercedes-AMG GT Black Series" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-category">Supercar</div>
+                        <h3 class="car-name">Mercedes-AMG GT Black Series</h3>
+                        <div class="car-specs">
+                            <span>2024</span><span class="sep">|</span>
+                            <span>4.0L V8 Biturbo</span><span class="sep">|</span>
+                            <span>720 HP</span><span class="sep">|</span>
+                            <span>3.1s 0-60</span>
+                        </div>
+                        <div class="car-pricing">
+                            <div class="car-price">$370,000</div>
+                        </div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=amg-gt-bs" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=amg-gt-bs" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 9: Porsche Taycan Turbo S -->
+                <div class="car-card" data-category="electric" data-price="185000" data-hp="750" data-year="2024" data-name="Porsche Taycan Turbo S">
+                    <div class="car-img-container">
+                        <span class="badge badge-new">New Arrival</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
+                        <img src="assets/Porsche 991.jpg" alt="Porsche Taycan Turbo S" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-category">Electric</div>
+                        <h3 class="car-name">Porsche Taycan Turbo S</h3>
+                        <div class="car-specs">
+                            <span>2024</span><span class="sep">|</span>
+                            <span>Dual Electric</span><span class="sep">|</span>
+                            <span>750 HP</span><span class="sep">|</span>
+                            <span>2.4s 0-60</span>
+                        </div>
+                        <div class="car-pricing">
+                            <div class="car-price">$185,000</div>
+                        </div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=taycan-turbo-s" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=taycan-turbo-s" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 10: Nissan GT-R Nismo -->
+                <div class="car-card" data-category="sports" data-price="210000" data-hp="600" data-year="2024" data-name="Nissan GT-R Nismo">
+                    <div class="car-img-container">
+                        <span class="badge badge-sale">Sale</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
+                        <img src="assets/Audir8.jpg" alt="Nissan GT-R Nismo" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-category">Sports Car</div>
+                        <h3 class="car-name">Nissan GT-R Nismo</h3>
+                        <div class="car-specs">
+                            <span>2024</span><span class="sep">|</span>
+                            <span>V6 Twin-Turbo</span><span class="sep">|</span>
+                            <span>600 HP</span><span class="sep">|</span>
+                            <span>2.5s 0-60</span>
+                        </div>
+                        <div class="car-pricing">
+                            <div class="car-price">$189,900</div>
+                            <div class="car-price-original">$210,000</div>
+                            <div class="car-discount">-10%</div>
+                        </div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=gt-r-nismo" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=gt-r-nismo" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 11: BMW M4 Competition -->
+                <div class="car-card" data-category="sports" data-price="85000" data-hp="503" data-year="2024" data-name="BMW M4 Competition">
+                    <div class="car-img-container">
+                        <span class="badge badge-sale">Sale</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
+                        <img src="assets/McLaren.jpg" alt="BMW M4 Competition" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-category">Sports Car</div>
+                        <h3 class="car-name">BMW M4 Competition</h3>
+                        <div class="car-specs">
+                            <span>2024</span><span class="sep">|</span>
+                            <span>3.0L Inline-6 Turbo</span><span class="sep">|</span>
+                            <span>503 HP</span><span class="sep">|</span>
+                            <span>3.8s 0-60</span>
+                        </div>
+                        <div class="car-pricing">
+                            <div class="car-price">$72,900</div>
+                            <div class="car-price-original">$85,000</div>
+                            <div class="car-discount">-14%</div>
+                        </div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=bmw-m4" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=bmw-m4" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 12: Chevrolet Corvette Z06 -->
+                <div class="car-card" data-category="sports" data-price="115000" data-hp="670" data-year="2024" data-name="Chevrolet Corvette Z06">
+                    <div class="car-img-container">
+                        <span class="badge badge-hot">Hot Deal</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
+                        <img src="assets/Sf90.jpg" alt="Chevrolet Corvette Z06" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-category">Sports Car</div>
+                        <h3 class="car-name">Chevrolet Corvette Z06</h3>
+                        <div class="car-specs">
+                            <span>2024</span><span class="sep">|</span>
+                            <span>5.5L Flat-Plane V8</span><span class="sep">|</span>
+                            <span>670 HP</span><span class="sep">|</span>
+                            <span>2.6s 0-60</span>
+                        </div>
+                        <div class="car-pricing">
+                            <div class="car-price">$115,000</div>
+                        </div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=corvette-z06" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=corvette-z06" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 13: Mercedes-AMG GT63 S -->
+                <div class="car-card" data-category="gt" data-price="180000" data-hp="630" data-year="2024" data-name="Mercedes-AMG GT63 S">
+                    <div class="car-img-container">
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
+                        <img src="assets/AMDBS.jpg" alt="Mercedes-AMG GT63 S" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-category">Grand Tourer</div>
+                        <h3 class="car-name">Mercedes-AMG GT63 S E Performance</h3>
+                        <div class="car-specs">
+                            <span>2024</span><span class="sep">|</span>
+                            <span>Hybrid V8</span><span class="sep">|</span>
+                            <span>831 HP</span><span class="sep">|</span>
+                            <span>2.9s 0-60</span>
+                        </div>
+                        <div class="car-pricing">
+                            <div class="car-price">$180,000</div>
+                        </div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=amg-gt63" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=amg-gt63" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 14: Ford Mustang Dark Horse -->
+                <div class="car-card" data-category="classic" data-price="60000" data-hp="500" data-year="2024" data-name="Ford Mustang Dark Horse">
+                    <div class="car-img-container">
+                        <span class="badge badge-sale">Sale</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
+                        <img src="assets/Lamboghini.jpg" alt="Ford Mustang Dark Horse" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-category">Modern Classic</div>
+                        <h3 class="car-name">Ford Mustang Dark Horse</h3>
+                        <div class="car-specs">
+                            <span>2024</span><span class="sep">|</span>
+                            <span>5.0L Coyote V8</span><span class="sep">|</span>
+                            <span>500 HP</span><span class="sep">|</span>
+                            <span>4.0s 0-60</span>
+                        </div>
+                        <div class="car-pricing">
+                            <div class="car-price">$52,900</div>
+                            <div class="car-price-original">$60,000</div>
+                            <div class="car-discount">-12%</div>
+                        </div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=mustang-dark-horse" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=mustang-dark-horse" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 15: BMW i8 Roadster -->
+                <div class="car-card" data-category="electric" data-price="150000" data-hp="374" data-year="2023" data-name="BMW i8 Roadster">
+                    <div class="car-img-container">
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
+                        <img src="assets/McLaren.jpg" alt="BMW i8 Roadster" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-category">Electric / Hybrid</div>
+                        <h3 class="car-name">BMW i8 Roadster</h3>
+                        <div class="car-specs">
+                            <span>2023</span><span class="sep">|</span>
+                            <span>Hybrid I6 Turbo</span><span class="sep">|</span>
+                            <span>374 HP</span><span class="sep">|</span>
+                            <span>4.4s 0-60</span>
+                        </div>
+                        <div class="car-pricing">
+                            <div class="car-price">$150,000</div>
+                        </div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=bmw-i8" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=bmw-i8" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 16: Lexus LC500 Inspiration Series -->
+                <div class="car-card" data-category="gt" data-price="108000" data-hp="471" data-year="2024" data-name="Lexus LC500 Inspiration Series">
+                    <div class="car-img-container">
+                        <span class="badge badge-new">New Arrival</span>
+                        <button class="favorite-btn" title="Save to favorites">&#9825;</button>
+                        <img src="assets/LamboSVJ.jpg" alt="Lexus LC500 Inspiration Series" class="inventory-img">
+                    </div>
+                    <div class="car-details">
+                        <div class="car-category">Grand Tourer</div>
+                        <h3 class="car-name">Lexus LC500 Inspiration Series</h3>
+                        <div class="car-specs">
+                            <span>2024</span><span class="sep">|</span>
+                            <span>5.0L V8</span><span class="sep">|</span>
+                            <span>471 HP</span><span class="sep">|</span>
+                            <span>4.4s 0-60</span>
+                        </div>
+                        <div class="car-pricing">
+                            <div class="car-price">$108,000</div>
+                        </div>
+                        <div class="car-card-actions">
+                            <a href="car-details.html?car=lexus-lc500" class="btn-outline-small">View Details</a>
+                            <a href="checkout.html?car=lexus-lc500" class="btn-primary-small">Buy Now</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="no-results" id="noResults">
+                <h3>No vehicles found</h3>
+                <p>Try adjusting your search or filter criteria.</p>
             </div>
         </section>
     </main>
+
+    <div class="compare-bar" id="compareBar">
+        <div class="container">
+            <div class="compare-items" id="compareItems"></div>
+            <a href="#" class="btn-compare-go" id="compareBtn">Compare Selected</a>
+        </div>
+    </div>
 
     <footer id="main-footer">
         <div class="container">
@@ -313,5 +871,86 @@
             <p class="footer-disclaimer">DEMONSTRATION ONLY: This is a simulated environment for a portfolio project. No actual transactions or financial data are processed.</p>
         </div>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const sortSelect = document.getElementById('sortSelect');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const carGrid = document.getElementById('carGrid');
+            const noResults = document.getElementById('noResults');
+            const resultsCount = document.getElementById('resultsCount');
+            let activeCategory = 'all';
+
+            function getCards() {
+                return Array.from(carGrid.querySelectorAll('.car-card'));
+            }
+
+            function filterAndSort() {
+                const query = searchInput.value.toLowerCase();
+                const sortBy = sortSelect.value;
+                let cards = getCards();
+
+                cards.forEach(card => {
+                    const name = card.dataset.name.toLowerCase();
+                    const cat = card.dataset.category;
+                    const matchSearch = name.includes(query) || cat.includes(query);
+                    const matchCat = activeCategory === 'all' || cat === activeCategory;
+                    card.style.display = (matchSearch && matchCat) ? '' : 'none';
+                });
+
+                let visible = cards.filter(c => c.style.display !== 'none');
+
+                switch(sortBy) {
+                    case 'price-low': visible.sort((a,b) => +a.dataset.price - +b.dataset.price); break;
+                    case 'price-high': visible.sort((a,b) => +b.dataset.price - +a.dataset.price); break;
+                    case 'hp-high': visible.sort((a,b) => +b.dataset.hp - +a.dataset.hp); break;
+                    case 'year-new': visible.sort((a,b) => +b.dataset.year - +a.dataset.year); break;
+                    case 'name-az': visible.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name)); break;
+                }
+
+                visible.forEach(card => carGrid.appendChild(card));
+                noResults.style.display = visible.length === 0 ? 'block' : 'none';
+                resultsCount.textContent = `Showing ${visible.length} vehicle${visible.length !== 1 ? 's' : ''}`;
+            }
+
+            searchInput.addEventListener('input', filterAndSort);
+            sortSelect.addEventListener('change', filterAndSort);
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeCategory = btn.dataset.category;
+                    filterAndSort();
+                });
+            });
+
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    btn.classList.toggle('liked');
+                    btn.innerHTML = btn.classList.contains('liked') ? '&#9829;' : '&#9825;';
+                });
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            getCards().forEach((card, i) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = `opacity 0.5s ${i * 0.07}s, transform 0.5s ${i * 0.07}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
 </body>
 </html>
